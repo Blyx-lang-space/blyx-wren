@@ -6,6 +6,9 @@ Run named checks and skips, compare floating-point measurements, and report a TA
 
 A test that only prints an error can leave a build green. TAP defines a machine-readable result for each check and a plan stating how many results to expect. Wren couples that output to the number of failures. [Test Anything Protocol, TAP 13 specification](https://testanything.org/tap-version-13-specification.html)
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-wren](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-wren.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-wren)
+
 ## Editor extension
 
 Install **RahulChaube.blyx-wren** to run the worked example and use the framework’s function completions in a Blyx file. Open an empty `.blyx` file, enter `blyx-wren-demo`, then choose **Blyx: Run File**. [Editor downloads](https://www.blyx-lang.space/packages/wren#editor) · [Download the extension](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-wren-0.1.0.vsix) · [Starter with framework source](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-wren-starter-0.1.0.zip)
