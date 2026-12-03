@@ -1,0 +1,7 @@
+use batch;
+
+fn main() {
+    println!(wren_batch_header());
+    println!(wren_batch_record("100\t101\t0\t0.01"));
+    println!(wren_batch_record("100\t102\t0\t0.01"));
+}

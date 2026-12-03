@@ -1,0 +1,26 @@
+use std::cli;
+use std::text;
+use wren;
+
+pub fn wren_batch_header() -> str { "actual\texpected\tabsolute\trelative" }
+
+// A leading zero marks success. Nonzero status identifies a recoverable input problem.
+pub fn wren_batch_record(row: str) -> vector {
+    let fields = text_split(row, "\t");
+    if args_len(fields) != 4 { return [-1]; }
+    let raw_actual = text_trim(args_at(fields, 0));
+    if !text_is_number(raw_actual) { return [1]; }
+    let actual = text_number(raw_actual);
+    let raw_expected = text_trim(args_at(fields, 1));
+    if !text_is_number(raw_expected) { return [2]; }
+    let expected = text_number(raw_expected);
+    let raw_absolute = text_trim(args_at(fields, 2));
+    if !text_is_number(raw_absolute) { return [3]; }
+    let absolute = text_number(raw_absolute);
+    let raw_relative = text_trim(args_at(fields, 3));
+    if !text_is_number(raw_relative) { return [4]; }
+    let relative = text_number(raw_relative);
+    let result = wr_near(actual, expected, absolute, relative);
+    if result { return [0, 1]; }
+    [0, 0]
+}

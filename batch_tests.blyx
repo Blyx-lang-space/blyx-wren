@@ -1,0 +1,25 @@
+use std::cli;
+use batch;
+
+fn close_values(actual: vector, expected: vector) -> bool {
+    if len(actual) != len(expected) { return false; }
+    let mut i = 0;
+    while i < len(expected) {
+        let delta = at(actual, i) - at(expected, i);
+        let mut magnitude = at(expected, i);
+        if magnitude < 0.0 { magnitude = -magnitude; }
+        let limit = 0.00000001 * (1.0 + magnitude);
+        if !(delta >= -limit && delta <= limit) { return false; }
+        i += 1;
+    }
+    true
+}
+fn main() {
+    if !close_values(wren_batch_record("100\t101\t0\t0.01"), [0, 1]) { process_exit(10); }
+    if !close_values(wren_batch_record("100\t102\t0\t0.01"), [0, 0]) { process_exit(11); }
+    if !close_values(wren_batch_record("100\t101\t0\t0.01\textra"), [-1]) { process_exit(21); }
+    if !close_values(wren_batch_record("unknown\t101\t0\t0.01"), [1]) { process_exit(30); }
+    if !close_values(wren_batch_record("100\tunknown\t0\t0.01"), [2]) { process_exit(31); }
+    if !close_values(wren_batch_record("100\t101\tunknown\t0.01"), [3]) { process_exit(32); }
+    if !close_values(wren_batch_record("100\t101\t0\tunknown"), [4]) { process_exit(33); }
+}
