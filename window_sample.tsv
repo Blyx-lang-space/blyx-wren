@@ -1,0 +1,3 @@
+trace_id	relative	absolute	expected	actual
+request-42	0.01	0	101	100
+request-42	0.01	0	102	100
